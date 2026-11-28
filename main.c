@@ -40,6 +40,16 @@ int main(){
         }
     } while(no_of_students < 1 || no_of_students > 60);
 
+    for(int i = 0; i < no_of_students; i++){
+        printf("\n----- Enter details of Student %d -----\n", i+1);
+
+        printf("Enter name of Student %d: ", i+1);
+        scanf(" %59[^\n]", students[i].name);
+        printf("Enter the admission no. of Student %d: ", i+1);
+        scanf("%d", &students[i].admission_no);
+        printf("Enter the stream of Student %d: ", i+1);
+        scanf(" %19[^\n]", students[i].group);
+    }
 
     return 0;
 }
