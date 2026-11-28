@@ -3,7 +3,6 @@
 struct Student{
     char name[60];
     int admission_no;
-    char group[20];
     int marks[5];
     int total;
     float percentage;
@@ -13,9 +12,16 @@ struct Student{
 
 int main(){
     char school[100];
+    char group[20];
     char subjects[5][30];
     int no_of_students;
     struct Student students[60];
+
+    printf("Enter the school name: ");
+    scanf(" %99[^\n]", school);
+
+    printf("Enter the stream of Students: ");
+    scanf(" %19[^\n]", group);
 
     for(int i = 0; i < 5; i++){
         printf("Enter the name of Subject %d: ", i+1);
@@ -27,9 +33,6 @@ int main(){
     // for(int i = 0; i < 5; i++){
     //     printf("%d. %s \n", i+1, subjects[i]);
     // }
-
-    printf("Enter the school name: ");
-    scanf(" %99[^\n]", school);
 
     do{
         printf("Enter the number of students (1 to 60): ");
@@ -47,9 +50,7 @@ int main(){
         scanf(" %59[^\n]", students[i].name);
         printf("Enter the admission no. of Student %d: ", i+1);
         scanf("%d", &students[i].admission_no);
-        printf("Enter the stream of Student %d: ", i+1);
-        scanf(" %19[^\n]", students[i].group);
-
+        
         for(int j = 0; j < 5; j++){
             do{
                 printf("Enter marks in %s: ", subjects[j]);
