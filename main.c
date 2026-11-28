@@ -41,11 +41,15 @@ void Grade(int a, char grade[]){
 }
 
 int main(){
+    char board_of_exam[100];
     char school[100];
     char group[20];
     char subjects[5][30];
     int no_of_students;
     struct Student students[60];
+
+    printf("Enter the board of Examination: ");
+    scanf(" %99[^\n]", board_of_exam);
 
     printf("Enter the school name: ");
     scanf(" %99[^\n]", school);
@@ -148,26 +152,38 @@ int main(){
         }
     }
 
-// printf("\n\n========== TEST OUTPUT ==========\n");
+    for(int i = 0; i < no_of_students; i++){
+        for(int j = 0; j < 70; j++){
+            printf("=");
+        }
+        printf("\n");
 
-// for (int i = 0; i < no_of_students; i++) {
-//     printf("\nStudent Name: %s\n", students[i].name);
-//     printf("Admission No.: %d\n", students[i].admission_no);
-//     printf("Total: %d\n", students[i].total);
-//     printf("Percentage: %.2f%%\n", students[i].percentage);
-//     printf("Result: %s\n", students[i].result);
-//     printf("Performance: %s\n", students[i].performance);
+        printf("\t\t  %s \n", board_of_exam);
+        printf("\t\t%s \n", school);
+        printf("\t\t\tCLASS XII MARKSHEET \n\n");
+        printf("Name: %s \t", students[i].name);
+        printf("\tAdmission No: %d \n", students[i].admission_no);
+        printf("+------------------------+----------------+-------+-------------+-------+\n");
+        printf("| %-22s | %-14s | %-5s | %-11s | %-5s |\n",
+            "Subject", "Original Marks", "Grace", "Final Marks", "Grade");
+        printf("+------------------------+----------------+-------+-------------+-------+\n");
 
-//     printf("\nSubject\t\tMarks\tGrace\tGrade\n");
+        for (int j = 0; j < 5; j++) {
+            printf("| %-22s | %14d | %5d | %11d | %-5s |\n", subjects[j], students[i].marks[j], students[i].grace[j], students[i].marks[j] + students[i].grace[j], students[i].grade[j]);
+        }
 
-//     for (int j = 0; j < 5; j++) {
-//         printf("%s\t\t%d\t%d\t%s\n",
-//                subjects[j],
-//                students[i].marks[j],
-//                students[i].grace[j],
-//                students[i].grade[j]);
-//     }
-// }
+        printf("+------------------------+----------------+-------+-------------+-------+\n\n");
+        printf("Total: %d/500 \n", students[i].total);
+        printf("Percentage: %.2f%% \n", students[i].percentage);
+        printf("Result: %s \n", students[i].result);
+        printf("Performance: %s \n", students[i].performance);
+
+        for(int i = 0; i < no_of_students; i++){
+        for(int j = 0; j < 70; j++){
+            printf("=");
+        }
+        printf("\n");
+    }
 
     return 0;
 }
