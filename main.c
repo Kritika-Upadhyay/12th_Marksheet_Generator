@@ -62,6 +62,16 @@ int main(){
             }while (students[i].marks[j] < 0 || students[i].marks[j] > 100);
         }
 
+        students[i].total = 0;
+
+        for(int j = 0; j < 5; j++){
+            students[i].total = students[i].total + students[i].marks[j];
+        }
+
+        students[i].percentage = (students[i].total/500.00)*100;
+
+        // printf("\nTotal = %d\n", students[i].total);
+        // printf("Percentage = %.2f%\n", students[i].percentage);
     }
 
     return 0;
