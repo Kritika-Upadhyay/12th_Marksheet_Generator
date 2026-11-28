@@ -15,23 +15,31 @@ int main(){
     char school[100];
     char subjects[5][30];
     int no_of_students;
+    struct Student students[60];
 
     for(int i = 0; i < 5; i++){
         printf("Enter the name of Subject %d: ", i+1);
         scanf(" %29[^\n]", subjects[i]);
     }
 
-    printf("Entered Subjects: \n");
+    // printf("Entered Subjects: \n");
 
-    for(int i = 0; i < 5; i++){
-        printf("%d. %s \n", i+1, subjects[i]);
-    }
+    // for(int i = 0; i < 5; i++){
+    //     printf("%d. %s \n", i+1, subjects[i]);
+    // }
 
     printf("Enter the school name: ");
     scanf(" %99[^\n]", school);
 
-    printf("Enter the number of students: ");
-    scanf("%d", &no_of_students);
+    do{
+        printf("Enter the number of students (1 to 60): ");
+        scanf("%d", &no_of_students);
+
+        if(no_of_students < 1 || no_of_students > 60){
+            printf("Invalid Choice. Please enter a number from 1 to 60. \n");
+        }
+    } while(no_of_students < 1 || no_of_students > 60);
+
 
     return 0;
 }
