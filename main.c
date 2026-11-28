@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 struct Student{
     char name[60];
@@ -9,6 +10,33 @@ struct Student{
     char grade[5][5];
     char result[30];
 };
+
+void Grade(int a, char grade[]){
+    if(a >= 90){
+        strcpy(grade, "O");
+    }
+    else if(a >= 80){
+        strcpy(grade, "A+");
+    }
+    else if(a >= 70){
+        strcpy(grade, "A");
+    }
+    else if(a >= 60){
+        strcpy(grade, "B+");
+    }
+    else if(a >= 50){
+        strcpy(grade, "B");
+    }
+    else if(a >= 40){
+        strcpy(grade, "C");
+    }
+    else if(a >= 33){
+        strcpy(grade, "D");
+    }
+    else if(a >= 0){
+        strcpy(grade, "F");
+    }
+}
 
 int main(){
     char school[100];
@@ -70,8 +98,9 @@ int main(){
 
         students[i].percentage = (students[i].total/500.00)*100;
 
-        // printf("\nTotal = %d\n", students[i].total);
-        // printf("Percentage = %.2f%\n", students[i].percentage);
+        for(int j = 0; j < 5; j++){
+            Grade(students[i].marks[j], students[i].grade[j]);
+        }
     }
 
     return 0;
