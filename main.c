@@ -14,6 +14,17 @@ struct Student{
 
 int main(){
     char subjects[5][30];
-    
+
+    for(int i = 0; i < 5; i++){
+        printf("Enter the name of Subject %d: ", i+1);
+        scanf("%s", subjects[i]);
+    }
+
+    printf("Entered Subjects: \n");
+
+    for(int i = 0; i < 5; i++){
+        printf("%d. %s \n", i+1, subjects[i]);
+    }
+
     return 0;
 }
