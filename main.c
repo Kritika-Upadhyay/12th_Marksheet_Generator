@@ -49,6 +49,18 @@ int main(){
         scanf("%d", &students[i].admission_no);
         printf("Enter the stream of Student %d: ", i+1);
         scanf(" %19[^\n]", students[i].group);
+
+        for(int j = 0; j < 5; j++){
+            do{
+                printf("Enter marks in %s: ", subjects[j]);
+                scanf("%d", &students[i].marks[j]);
+
+                if(students[i].marks[j] < 0 || students[i].marks[j] > 100){
+                    printf("Invalid Choice! Enter marks from 0 to 100. \n");
+                }
+            }while (students[i].marks[j] < 0 || students[i].marks[j] > 100);
+        }
+
     }
 
     return 0;
