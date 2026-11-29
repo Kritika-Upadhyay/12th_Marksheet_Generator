@@ -4,10 +4,15 @@
 struct Student{
     char name[60];
     int admission_no;
+    char section[20];
+    
     int marks[5];
     int total;
     float percentage;
+
     char grade[5][5];
+    char overall_grade[5];
+
     int grace[5];
     char performance[30];
     char result[30];
@@ -76,8 +81,12 @@ int main(){
 
         printf("Enter name of Student %d: ", i+1);
         scanf(" %59[^\n]", students[i].name);
+
         printf("Enter the admission no. of Student %d: ", i+1);
         scanf("%d", &students[i].admission_no);
+
+        printf("Enter section of Student %d: ", i+1);
+        scanf(" %19[^\n]", students[i].section);
         
         for(int j = 0; j < 5; j++){
             do{
@@ -130,19 +139,20 @@ int main(){
         }
 
         students[i].percentage = (students[i].total/500.00)*100;
+        Grade((int)students[i].percentage, students[i].overall_grade);
 
         for(int j = 0; j < 5; j++){
             Grade(students[i].marks[j] + students[i].grace[j], students[i].grade[j]);
         }
 
         if(students[i].percentage >= 80 && failed_subs == 0){
-            strcpy(students[i].performance, "Excellent");
+            strcpy(students[i].performance, "Pass with Excellent");
         }
         else if(students[i].percentage >= 60 && failed_subs == 0){
-            strcpy(students[i].performance, "Good");
+            strcpy(students[i].performance, "Pass with Good");
         }
         else if(students[i].percentage < 60 && failed_subs == 0){
-            strcpy(students[i].performance, "Average");
+            strcpy(students[i].performance, "Pass with Average");
         }
         else if(failed_subs <= 2 && needs_more_than_3 == 0){
             strcpy(students[i].performance, "Pass with Grace");
@@ -163,8 +173,10 @@ int main(){
         printf("\t\t  %s \n", board_of_exam);
         printf("\t\t%s \n", school);
         printf("\t\t\tCLASS XII MARKSHEET \n\n");
-        printf("Name: %s \t\t", students[i].name);
-        printf("\tAdmission No: %d \n\n", students[i].admission_no);
+        printf("Name: %s \t", students[i].name);
+        printf("\tAdmission No: %d \t", students[i].admission_no);
+        printf("\tSection: %s \n\n", students[i].section);
+
         printf("+------------------------+----------------+-------+-------------+-------+\n");
         printf("| %-22s | %-14s | %-5s | %-11s | %-5s |\n",
             "Subject", "Original Marks", "Grace", "Final Marks", "Grade");
@@ -177,6 +189,7 @@ int main(){
         printf("+------------------------+----------------+-------+-------------+-------+\n\n");
         printf("Total: %d/500 \n", students[i].total);
         printf("Percentage: %.2f%% \n", students[i].percentage);
+        printf("Overall Grade: %s \n", students[i].overall_grade);
         printf("Result: %s \n", students[i].result);
         printf("Performance: %s \n\n", students[i].performance);
 
@@ -185,6 +198,52 @@ int main(){
         }
         printf("\n\n");
     }
+
+    int normal_pass_count = 0;
+    int grace_pass_count = 0;
+    int fail_count = 0;
+    int highest_total = -1;
+    int topper_index = -1;
+
+    for(int i = 0; i < no_of_students; i++){
+        if(strcmp(students[i].result, "PASS") == 0){
+            normal_pass_count++;
+
+            if(students[i].total > highest_total){
+                highest_total = students[i].total;
+                topper_index = i;
+            }
+        }
+        else if(strcmp(students[i].result, "Pass with Grace") == 0){
+            grace_pass_count++;
+            
+            if(students[i].total > highest_total){
+                highest_total = students[i].total;
+                topper_index = i;
+            }
+        }
+        else{
+            fail_count++;
+        }
+    }
+
+    printf("\n======= CLASS SUMMARY =======\n");
+
+    printf("Total Students: %d\n", no_of_students);
+    printf("Students Passed: %d\n", normal_pass_count);
+    printf("Students Passed with Grace: %d\n", grace_pass_count);
+    printf("Students Failed: %d\n", fail_count);
+
+    if(topper_index != -1){
+        printf("\nClass Topper: %s\n", students[topper_index].name);
+        printf("Topper's Total: %d/500\n", students[topper_index].total);
+        printf("Topper's Percentage: %.2f%%\n", students[topper_index].percentage);
+    }
+    else{
+        printf("\nNo Students Passed.\n");
+    }
+
+    printf("=============================\n");
 
     return 0;
 }
