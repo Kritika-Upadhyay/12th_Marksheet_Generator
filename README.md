@@ -133,7 +133,7 @@ Student 3: Rohan Kumar,  103, Section B — 20 30 40 50 60
 
 		  Central Board Of Examination
 		Sumeet Rahul Goel Memorial School
-			  CLASS XII MARKSHEET
+		     CLASS XII MARKSHEET
 
 Name: Diya Verma 		Admission No: 102		Section: A
 
