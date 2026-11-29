@@ -199,6 +199,54 @@ int main(){
         printf("\n\n");
     }
 
+    // Generating individual marksheet files
+    for(int i = 0; i < no_of_students; i++){
+
+        char filename[50];
+        sprintf(filename, "Student_%d.txt", i+1);
+
+        FILE *fp = fopen(filename, "w");
+
+        if(fp == NULL){
+            printf("Error creating marksheet file.\n");
+            continue;
+        }
+
+        fprintf(fp, "\t\t%s\n", board_of_exam);
+        fprintf(fp, "\t\t%s\n", school);
+        fprintf(fp, "\t\tCLASS XII MARKSHEET\n\n");
+
+        fprintf(fp, "Name: %s\n", students[i].name);
+        fprintf(fp, "Admission No: %d\n", students[i].admission_no);
+        fprintf(fp, "Section: %s\n\n", students[i].section);
+
+        fprintf(fp, "+------------------------+----------------+-------+-------------+-------+\n");
+        fprintf(fp, "| %-22s | %-14s | %-5s | %-11s | %-5s |\n",
+            "Subject", "Original Marks", "Grace", "Final Marks", "Grade");
+        fprintf(fp, "+------------------------+----------------+-------+-------------+-------+\n");
+
+        for(int j = 0; j < 5; j++){
+            fprintf(fp, "| %-22s | %14d | %5d | %11d | %-5s |\n",
+                subjects[j],
+                students[i].marks[j],
+                students[i].grace[j],
+                students[i].marks[j] + students[i].grace[j],
+                students[i].grade[j]);
+        }
+
+        fprintf(fp, "+------------------------+----------------+-------+-------------+-------+\n\n");
+
+        fprintf(fp, "Total: %d/500\n", students[i].total);
+        fprintf(fp, "Percentage: %.2f%%\n", students[i].percentage);
+        fprintf(fp, "Overall Grade: %s\n", students[i].overall_grade);
+        fprintf(fp, "Result: %s\n", students[i].result);
+        fprintf(fp, "Performance: %s\n", students[i].performance);
+
+        fclose(fp);
+    }
+
+    printf("\nAll marksheets saved successfully!\n");
+
     int normal_pass_count = 0;
     int grace_pass_count = 0;
     int fail_count = 0;
@@ -230,7 +278,7 @@ int main(){
     printf("\n======= CLASS SUMMARY =======\n");
 
     printf("Total Students: %d\n", no_of_students);
-    printf("Students Passed: %d\n", normal_pass_count);
+    printf("Students Passed without Grace: %d\n", normal_pass_count);
     printf("Students Passed with Grace: %d\n", grace_pass_count);
     printf("Students Failed: %d\n", fail_count);
 
