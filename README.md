@@ -182,11 +182,8 @@ Topper's Percentage: 86.60%
 
 ```text
 12_Marksheet_Generator/
-├── main.c                              # Complete C program
-├── README.md                           # This documentation
-├── Marksheet_Generator_Presentation.pptx  # 10-slide project presentation
-├── docs/
-│   └── presentation-preview.png        # Title-slide preview
+├── main.c       # Complete C program
+├── README.md    # This documentation
 └── .gitignore
 ```
 
@@ -203,14 +200,6 @@ Generated at runtime: `Student_1.txt`, `Student_2.txt`, ... (one marksheet per s
 - 🤝 Handle ties when declaring the class topper.
 
 ---
-
-## 📽️ 8. Presentation
-
-A 10-slide futuristic deck covering the problem, solution, workflow, grading and grace rules, sample output, class analytics and impact.
-
-[📥 Download the full presentation](Marksheet_Generator_Presentation.pptx)
-
-![Presentation preview](docs/presentation-preview.png)
 
 ## 🤝 Acknowledgement
 

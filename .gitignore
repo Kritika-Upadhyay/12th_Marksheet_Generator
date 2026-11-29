@@ -53,3 +53,7 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# local-only presentation files
+Marksheet_Generator_Presentation.pptx
+docs/presentation-preview.png
