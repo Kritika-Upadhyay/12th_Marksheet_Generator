@@ -2,7 +2,7 @@
 
 > ✨ A C program that accepts student details and subject-wise marks, calculates results with grace-marks support, prints a neat Class XII marksheet, saves each marksheet to a text file, and produces a class summary report.
 
-**College project:** 🎯 Group A2 — Project 12 (Marksheet Generator Tool)
+**College project:** 🎯 Group A2 — Project (12th Marksheet Generator Tool)
 
 ---
 
@@ -203,7 +203,7 @@ Generated at runtime: `Student_1.txt`, `Student_2.txt`, ... (one marksheet per s
 
 ## 🤝 Acknowledgement
 
-This project was developed as part of my **Python Virtual Internship at DecodeLabs**, providing hands-on experience in applying Python concepts to real-world projects.
+This project was developed as part of my **College Project**, providing hands-on experience in applying C concepts to real-world projects.
 
 ## 👩‍💻 Author
 
