@@ -152,17 +152,19 @@ int main(){
         }
     }
 
+    printf("\n");
+
     for(int i = 0; i < no_of_students; i++){
         for(int j = 0; j < 70; j++){
             printf("=");
         }
-        printf("\n");
+        printf("\n\n");
 
         printf("\t\t  %s \n", board_of_exam);
         printf("\t\t%s \n", school);
         printf("\t\t\tCLASS XII MARKSHEET \n\n");
-        printf("Name: %s \t", students[i].name);
-        printf("\tAdmission No: %d \n", students[i].admission_no);
+        printf("Name: %s \t\t", students[i].name);
+        printf("\tAdmission No: %d \n\n", students[i].admission_no);
         printf("+------------------------+----------------+-------+-------------+-------+\n");
         printf("| %-22s | %-14s | %-5s | %-11s | %-5s |\n",
             "Subject", "Original Marks", "Grace", "Final Marks", "Grade");
@@ -176,13 +178,12 @@ int main(){
         printf("Total: %d/500 \n", students[i].total);
         printf("Percentage: %.2f%% \n", students[i].percentage);
         printf("Result: %s \n", students[i].result);
-        printf("Performance: %s \n", students[i].performance);
+        printf("Performance: %s \n\n", students[i].performance);
 
-        for(int i = 0; i < no_of_students; i++){
         for(int j = 0; j < 70; j++){
             printf("=");
         }
-        printf("\n");
+        printf("\n\n");
     }
 
     return 0;
