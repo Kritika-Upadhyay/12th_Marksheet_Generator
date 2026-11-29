@@ -198,3 +198,19 @@ Generated at runtime: `Student_1.txt`, `Student_2.txt`, ... (one marksheet per s
 - ⚙️ Make the grading scale, pass mark, subject count and maximum marks configurable constants.
 - 🖥️ Add a graphical user interface (GUI).
 - 🤝 Handle ties when declaring the class topper.
+
+## 🤝 Acknowledgement
+
+This project was developed as part of my **Python Virtual Internship at DecodeLabs**, providing hands-on experience in applying Python concepts to real-world projects.
+
+## 👩‍💻 Author
+
+**Kritika Upadhyay**
+
+- GitHub: (https://github.com/Kritika-Upadhyay)
+- LinkedIn: (https://www.linkedin.com/in/kritika-u-131189421)
+
+---
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
