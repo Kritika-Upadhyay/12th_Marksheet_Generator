@@ -18,6 +18,7 @@ struct Student{
     char result[30];
 };
 
+// Grade criteria (change these values to modify the grading scale)
 void Grade(int a, char grade[]){
     if(a >= 90){
         strcpy(grade, "O");
@@ -103,6 +104,7 @@ int main(){
             students[i].grace[j] = 0;
         }
 
+        // Checking failed subjects and eligibility for grace marks
         int failed_subs = 0;
         int needs_more_than_3 = 0;
 
@@ -116,6 +118,7 @@ int main(){
             }
         }
 
+        // Applying grace marks and determining the final result
         if(failed_subs == 0){
             strcpy(students[i].result, "PASS");
         }
@@ -132,6 +135,7 @@ int main(){
             strcpy(students[i].result, "FAIL");
         }
 
+        // Calculating total marks, percentage and overall grade
         students[i].total = 0;
 
         for(int j = 0; j < 5; j++){
@@ -145,6 +149,7 @@ int main(){
             Grade(students[i].marks[j] + students[i].grace[j], students[i].grade[j]);
         }
 
+        // Categorising student performance based on percentage
         if(students[i].percentage >= 80 && failed_subs == 0){
             strcpy(students[i].performance, "Pass with Excellent");
         }
@@ -164,6 +169,7 @@ int main(){
 
     printf("\n");
 
+    // Displaying individual student marksheets on the console
     for(int i = 0; i < no_of_students; i++){
         for(int j = 0; j < 70; j++){
             printf("=");
@@ -174,7 +180,7 @@ int main(){
         printf("\t\t%s \n", school);
         printf("\t\t\tCLASS XII MARKSHEET \n\n");
         printf("Name: %s \t", students[i].name);
-        printf("\tAdmission No: %d \t", students[i].admission_no);
+        printf("\tAdmission No: %d\t", students[i].admission_no);
         printf("\tSection: %s \n\n", students[i].section);
 
         printf("+------------------------+----------------+-------+-------------+-------+\n");
@@ -245,8 +251,9 @@ int main(){
         fclose(fp);
     }
 
-    printf("\nAll marksheets saved successfully!\n");
+    printf("All marksheets saved successfully!\n");
 
+    // Calculating class statistics and identifying the topper
     int normal_pass_count = 0;
     int grace_pass_count = 0;
     int fail_count = 0;
@@ -275,9 +282,10 @@ int main(){
         }
     }
 
-    printf("\n======= CLASS SUMMARY =======\n");
+    printf("\n========== CLASS SUMMARY ==========\n");
 
     printf("Total Students: %d\n", no_of_students);
+    printf("Total Students Passed: %d\n", normal_pass_count+grace_pass_count);
     printf("Students Passed without Grace: %d\n", normal_pass_count);
     printf("Students Passed with Grace: %d\n", grace_pass_count);
     printf("Students Failed: %d\n", fail_count);
@@ -291,7 +299,7 @@ int main(){
         printf("\nNo Students Passed.\n");
     }
 
-    printf("=============================\n");
+    printf("===================================\n");
 
     return 0;
 }
