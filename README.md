@@ -182,8 +182,11 @@ Topper's Percentage: 86.60%
 
 ```text
 12_Marksheet_Generator/
-├── main.c       # Complete C program: input, logic, marksheet, summary
-├── README.md    # This documentation
+├── main.c                              # Complete C program
+├── README.md                           # This documentation
+├── Marksheet_Generator_Presentation.pptx  # 10-slide project presentation
+├── docs/
+│   └── presentation-preview.png        # Title-slide preview
 └── .gitignore
 ```
 
@@ -199,6 +202,16 @@ Generated at runtime: `Student_1.txt`, `Student_2.txt`, ... (one marksheet per s
 - 🖥️ Add a graphical user interface (GUI).
 - 🤝 Handle ties when declaring the class topper.
 
+---
+
+## 📽️ 8. Presentation
+
+A 10-slide futuristic deck covering the problem, solution, workflow, grading and grace rules, sample output, class analytics and impact.
+
+[📥 Download the full presentation](Marksheet_Generator_Presentation.pptx)
+
+![Presentation preview](docs/presentation-preview.png)
+
 ## 🤝 Acknowledgement
 
 This project was developed as part of my **Python Virtual Internship at DecodeLabs**, providing hands-on experience in applying Python concepts to real-world projects.
@@ -213,4 +226,3 @@ This project was developed as part of my **Python Virtual Internship at DecodeLa
 ---
 
 If you found this project useful, consider giving it a ⭐ on GitHub.
-
