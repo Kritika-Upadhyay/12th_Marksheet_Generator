@@ -1,43 +1,43 @@
-# Marksheet Generator Tool
+# 🎓 Marksheet Generator Tool
 
-A C program that accepts student details and subject-wise marks, calculates results with grace-marks support, prints a neat Class XII marksheet, saves each marksheet to a text file, and produces a class summary report.
+> ✨ A C program that accepts student details and subject-wise marks, calculates results with grace-marks support, prints a neat Class XII marksheet, saves each marksheet to a text file, and produces a class summary report.
 
-**College project:** Group A2 — Project 12 (Marksheet Generator Tool)
+**College project:** 🎯 Group A2 — Project 12 (Marksheet Generator Tool)
 
 ---
 
-## 1. Project Overview
+## 📌 1. Project Overview
 
 The tool is designed for a class of up to **60 students** with **5 subjects**. For every student it:
 
-- validates and stores student details and marks,
-- assigns a grade to every subject and an overall grade,
-- applies grace marks using the rules below,
-- decides the final result and performance category,
-- displays a printable marksheet and saves it as `Student_<n>.txt`,
-- prints a whole-class summary including the topper.
+- 📝 validates and stores student details and marks,
+- 🧮 assigns a grade to every subject and an overall grade,
+- 🎁 applies grace marks using the rules below,
+- ✅ decides the final result and performance category,
+- 🖨️ displays a printable marksheet and saves it as `Student_<n>.txt`,
+- 📊 prints a whole-class summary including the topper.
 
-The grading scale and result logic are implemented in `main.c` (see `Grade()` and the grace block), so they can be changed quickly if the college revises the scheme.
+The grading scale and result logic are implemented in `main.c` (see `Grade()` and the grace block), so they can be changed quickly if the college revises the scheme. ⚙️
 
 ---
 
-## 2. Features
+## ⭐ 2. Features
 
 | # | Feature | Details |
 |---|---------|---------|
-| 1 | Student data entry | Board, school, group/stream, subject names, student name, admission number, section and 5 subject marks. |
-| 2 | Input validation | Marks must be between 0 and 100; student count must be between 1 and 60. |
-| 3 | Automatic grading | Subject-wise grade and overall grade based on marks/percentage. |
-| 4 | Grace marks | Up to 3 grace marks in at most 2 failed subjects. |
-| 5 | Result category | Pass with Excellent / Good / Average / Grace, for every passed student. |
-| 6 | Marksheet output | Formatted table on screen and one `.txt` file per student. |
-| 7 | Class report | Total students, passed, passed without grace, passed with grace, failed and topper. |
+| 1️⃣ | 📥 Student data entry | Board, school, group/stream, subject names, student name, admission number, section and 5 subject marks. |
+| 2️⃣ | 🛡️ Input validation | Marks must be between 0 and 100; student count must be between 1 and 60. |
+| 3️⃣ | 🧮 Automatic grading | Subject-wise grade and overall grade based on marks/percentage. |
+| 4️⃣ | 🎁 Grace marks | Up to 3 grace marks in at most 2 failed subjects. |
+| 5️⃣ | 🏅 Result category | Pass with Excellent / Good / Average / Grace, for every passed student. |
+| 6️⃣ | 🖨️ Marksheet output | Formatted table on screen and one `.txt` file per student. |
+| 7️⃣ | 📊 Class report | Total students, passed, passed without grace, passed with grace, failed and topper. |
 
 ---
 
-## 3. Rules Used
+## 📐 3. Rules Used
 
-### Grading System
+### 🏆 Grading System
 
 Maximum marks per subject: **100**  
 Pass mark: **33**  
@@ -54,35 +54,35 @@ Maximum total: **500**
 | 33 – 39            | D     |
 | Below 33           | F     |
 
-The same scale is used for subject grades and for the overall grade calculated from the percentage.
+The same scale is used for subject grades and for the overall grade calculated from the percentage. 🔁
 
-### Grace Marks
+### 🎁 Grace Marks
 
 - A student failing in **1 or 2 subjects** may be given grace of **up to 3 marks per failed subject**.
 - Grace is awarded only for the shortfall, i.e. `33 - marks`, so the subject reaches the pass mark.
-- If the student needs grace in **more than 2 subjects**, or needs **more than 3 marks** in any one subject, the result is **FAIL**.
-- A student who passes using grace is shown as **Pass with Grace** and the grace awarded is listed subject-wise in the marksheet.
-- Grace marks are also included in the total and percentage.
+- If the student needs grace in **more than 2 subjects**, or needs **more than 3 marks** in any one subject, the result is **FAIL**. ❌
+- A student who passes using grace is shown as **Pass with Grace** and the grace awarded is listed subject-wise in the marksheet. ✅
+- Grace marks are also included in the total and percentage. ➕
 
-### Performance Categories (passed students only)
+### 🏅 Performance Categories (passed students only)
 
 | Condition | Category |
 |-----------|----------|
-| Percentage ≥ 80 and no grace | Pass with Excellent |
-| Percentage ≥ 60 and no grace | Pass with Good |
-| Percentage < 60 and no grace | Pass with Average |
-| Passed using grace | Pass with Grace |
-| Failed | `-` |
+| Percentage ≥ 80 and no grace | 🌟 Pass with Excellent |
+| Percentage ≥ 60 and no grace | 👍 Pass with Good |
+| Percentage < 60 and no grace | 🙂 Pass with Average |
+| Passed using grace | 🎁 Pass with Grace |
+| Failed | `-` ❌ |
 
-### Topper
+### 🥇 Topper
 
-The class topper is the passed student with the highest total marks.
+The class topper is the passed student with the highest total marks. 🏆
 
 ---
 
-## 4. How to Compile and Run
+## ⚙️ 4. How to Compile and Run
 
-You need a C compiler such as **GCC (MinGW-W64)**, or any IDE/editor that can build C (VS Code, Code::Blocks, Visual Studio).
+You need a C compiler such as **GCC (MinGW-W64)**, or any IDE/editor that can build C (VS Code, Code::Blocks, Visual Studio). 🛠️
 
 Using the terminal:
 
@@ -98,13 +98,13 @@ gcc main.c -o marksheet
 ./marksheet
 ```
 
-The program is interactive. Enter the class details first, then the details and marks of each student when prompted.
+The program is interactive. Enter the class details first, then the details and marks of each student when prompted. ⌨️
 
 ---
 
-## 5. Sample Run
+## 💻 5. Sample Run
 
-### Input (abridged)
+### ⌨️ Input (abridged)
 
 ```text
 Enter the board of Examination: CBSE
@@ -122,11 +122,11 @@ Student 2: Diya Verma,   102, Section A — 32 78 80 75 88
 Student 3: Rohan Kumar,  103, Section B — 20 30 40 50 60
 ```
 
-- Aarav has no failed subjects → **PASS**, total `433`, percentage `86.60%`, overall grade `A+`, category **Pass with Excellent**.
-- Diya fails only English by 1 mark → 1 grace mark awarded → **Pass with Grace**, total `354`, percentage `70.80%`, overall grade `A`.
-- Rohan fails English by 13 marks and Physics by 3 → needs more than 3 marks in English → **FAIL**.
+- Aarav has no failed subjects → **PASS** ✅, total `433`, percentage `86.60%`, overall grade `A+`, category **Pass with Excellent** 🌟.
+- Diya fails only English by 1 mark → 1 grace mark awarded 🎁 → **Pass with Grace**, total `354`, percentage `70.80%`, overall grade `A`.
+- Rohan fails English by 13 marks and Physics by 3 → needs more than 3 marks in English → **FAIL** ❌.
 
-### Console Marksheet (excerpt)
+### 🖨️ Console Marksheet (excerpt)
 
 ```text
 ======================================================================
@@ -156,11 +156,11 @@ Performance: Pass with Grace
 ======================================================================
 ```
 
-### Saved File
+### 📄 Saved File
 
-For each student a file named `Student_1.txt`, `Student_2.txt`, ... is created in the same folder as the program, containing the same marksheet.
+For each student a file named `Student_1.txt`, `Student_2.txt`, ... is created in the same folder as the program, containing the same marksheet. 📁
 
-### Class Summary
+### 📊 Class Summary
 
 ```text
 ========== CLASS SUMMARY ==========
@@ -178,7 +178,7 @@ Topper's Percentage: 86.60%
 
 ---
 
-## 6. Project Structure
+## 🗂️ 6. Project Structure
 
 ```text
 12_Marksheet_Generator/
@@ -187,14 +187,14 @@ Topper's Percentage: 86.60%
 └── .gitignore
 ```
 
-Generated at runtime: `Student_1.txt`, `Student_2.txt`, ... (one marksheet per student).
+Generated at runtime: `Student_1.txt`, `Student_2.txt`, ... (one marksheet per student). 📄
 
 ---
 
-## 7. Possible Enhancements
+## 🚀 7. Possible Enhancements
 
-- Export marksheets directly to PDF.
-- Store student data in a file and reload it instead of retyping.
-- Make the grading scale, pass mark, subject count and maximum marks configurable constants.
-- Add a graphical user interface (GUI).
-- Handle ties when declaring the class topper.
+- 📤 Export marksheets directly to PDF.
+- 💾 Store student data in a file and reload it instead of retyping.
+- ⚙️ Make the grading scale, pass mark, subject count and maximum marks configurable constants.
+- 🖥️ Add a graphical user interface (GUI).
+- 🤝 Handle ties when declaring the class topper.
