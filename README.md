@@ -10,7 +10,7 @@
 
 The tool is designed for a class of up to **60 students** with **5 subjects**. For every student it:
 
-- 📝 validates and stores student details and marks,
+- 📝 accepts and stores student details and validates the entered marks.
 - 🧮 assigns a grade to every subject and an overall grade,
 - 🎁 applies grace marks using the rules below,
 - ✅ decides the final result and performance category,
