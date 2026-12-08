@@ -21,6 +21,12 @@ The grading scale and result logic are implemented in `main.c` (see `Grade()` an
 
 ---
 
+## 🎥 Project Demo
+
+Watch the program in action: [View Demo](https://github.com/user-attachments/assets/34e5ae87-705d-47ed-92fd-0be260793c89)
+
+---
+
 ## ⭐ 2. Features
 
 | # | Feature | Details |
@@ -159,6 +165,14 @@ Performance: Pass with Grace
 ### 📄 Saved File
 
 For each student a file named `Student_1.txt`, `Student_2.txt`, ... is created in the same folder as the program, containing the same marksheet. 📁
+
+### 📸 Sample Generated Marksheet
+
+Generated Marksheets 
+
+<img width="1917" height="1020" alt="Screenshot 2026-12-08 174007" src="https://github.com/user-attachments/assets/62583f56-38b3-4cb2-b2c1-260a6b4ac83a" />
+
+<img width="1916" height="1013" alt="Screenshot 2026-12-08 174034" src="https://github.com/user-attachments/assets/44b7e92a-93f6-4249-aa60-c09ac2cf612a" />
 
 ### 📊 Class Summary
 
