@@ -23,7 +23,7 @@ The grading scale and result logic are implemented in `main.c` (see `Grade()` an
 
 ## 🎥 Project Demo
 
-Watch the program in action: [View Demo](https://github.com/user-attachments/assets/34e5ae87-705d-47ed-92fd-0be260793c89)
+https://github.com/user-attachments/assets/34e5ae87-705d-47ed-92fd-0be260793c89
 
 ---
 
